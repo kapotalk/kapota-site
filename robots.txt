@@ -3,4 +3,4 @@ Allow: /
 Disallow: /painel/
 Disallow: /audiencia/
 
-Sitemap: https://kapota.com.br/sitemap.xml
+Sitemap: https://www.klysman.com.br/sitemap.xml

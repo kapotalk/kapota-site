@@ -33,11 +33,11 @@ window.KpBlog = (function () {
   posts.forEach((p) => { contagem[p.serieSlug] = contagem[p.serieSlug] || { slug: p.serieSlug, nome: p.serie, total: 0 }; contagem[p.serieSlug].total++; });
   const series = Object.values(contagem).sort((x, y) => y.total - x.total);
 
-  // no ar (kapota.com.br, <html data-kp-site>) os artigos são páginas estáticas em /blog/<slug>/
+  // no ar (www.klysman.com.br, <html data-kp-site>) os artigos são páginas estáticas em /blog/<slug>/
   const noAr = document.documentElement.hasAttribute("data-kp-site");
   const url = (p) => (noAr ? `/blog/${p.s}/` : `artigo.html?s=${encodeURIComponent(p.s)}`);
   const urlSerie = (s) => (noAr ? `/blog/?serie=${s}` : `blog.html?serie=${s}`);
-  const urlReal = (p) => `https://kapota.com.br/blog/${p.s}/`;
+  const urlReal = (p) => `https://www.klysman.com.br/blog/${p.s}/`;
   const primeiro = posts[posts.length - 1];
 
   return { posts, series, url, urlSerie, noAr, urlReal, esc, slug, semAcento, MESES, desde: primeiro ? `${MESES[+primeiro.iso.slice(5, 7) - 1]} de ${primeiro.iso.slice(0, 4)}` : "" };

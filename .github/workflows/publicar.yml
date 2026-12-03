@@ -1,4 +1,4 @@
-# Publica kapota.com.br (Worker kapota-site) a cada push na main. Também roda quando a Action
+# Publica o site www.klysman.com.br (Worker kapota-site, que também faz o 301 do kapota.com.br) a cada push na main. Também roda quando a Action
 # "Atualizar site" termina, porque o commit que ela faz (sitemap, listagens) não dispara workflow
 # sozinho. Sempre publica a main mais nova. Sem o CLOUDFLARE_API_TOKEN, ou rodando à mão com
 # "ensaio", só valida a configuração, sem enviar nada.

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-export const SITE = "https://kapota.com.br";
+export const SITE = "https://www.klysman.com.br";
 
 function unescapeAttr(s) {
   return s.replace(/&quot;/g, '"').replace(/&amp;/g, "&");

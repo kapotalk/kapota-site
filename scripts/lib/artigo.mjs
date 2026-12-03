@@ -13,6 +13,7 @@ import { SITE } from "./posts.mjs";
 
 const MODELO = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "artigo-modelo.html"), "utf8");
 const OG_PADRAO = `${SITE}/assets/og-image.jpg`;
+const DOMINIO_ANTIGO = /https?:\/\/(?:www\.)?kapota\.com\.br(?![\w.-])/g;
 
 // séries renomeadas em 15/11/2026; o "#4" das numeradas fica
 const RENOMEIA = {
@@ -56,6 +57,9 @@ export function lePost(slug, html) {
   };
   d.resumo = d.resumo ?? d.descricao;
   d.descricao = d.descricao ?? d.resumo;
+  // site saiu do kapota.com.br pro www.klysman.com.br em 03/12/2026: imagem, dados estruturados e links
+  // do corpo que apontam pro endereço antigo passam pro novo (painel. e conteudos. ficam como estão)
+  for (const campo of ["imagem", "ld", "corpo"]) if (d[campo]) d[campo] = d[campo].replace(DOMINIO_ANTIGO, SITE);
   for (const campo of ["titulo", "categoria", "data", "ld", "descricao", "corpo"]) {
     if (d[campo] == null) throw new Error(`${campo} não encontrado em blog/${slug}/index.html`);
   }

@@ -5,7 +5,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  // no ar (kapota.com.br) a página vem com <html data-kp-site>
+  // no ar (www.klysman.com.br) a página vem com <html data-kp-site>
   const NO_AR = document.documentElement.hasAttribute("data-kp-site");
   const WORKER = "https://kapota-newsletter.sigakapota.workers.dev";
   const SETA = '<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg>';

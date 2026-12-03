@@ -1,18 +1,26 @@
-// Site kapota.com.br na Cloudflare (Worker só com arquivos estáticos), no ar desde 15/11/2026.
+// Site na Cloudflare, no ar desde 15/11/2026. Desde 03/12/2026 o endereço é www.klysman.com.br.
 // Os arquivos são o próprio repositório; .assetsignore tira o que não é do site.
 // URLs iguais às do GitHub Pages: /blog/<slug>/ abre o index.html da pasta.
-// www.kapota.com.br é outro Worker (tools/www), que redireciona pra cá.
-// Rota (não custom domain): os registros A do domínio ficam com a nuvem laranja (proxied) e o Worker
-// responde antes de qualquer origem. Assim a troca do GitHub pra Cloudflare foi sem queda.
+// tools/site/index.js roda antes dos arquivos e faz 301 de klysman.com.br e de kapota.com.br pro
+// www.klysman.com.br, mantendo caminho e parâmetros. www.kapota.com.br é outro Worker (tools/www).
+// klysman.com.br e www.klysman.com.br são custom domains (a Cloudflare cria o DNS); kapota.com.br
+// continua como rota, com os registros A em nuvem laranja.
 {
   "name": "kapota-site",
+  "main": "tools/site/index.js",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": true
   },
-  "routes": [{ "pattern": "kapota.com.br/*", "zone_name": "kapota.com.br" }],
+  "routes": [
+    { "pattern": "www.klysman.com.br", "custom_domain": true },
+    { "pattern": "klysman.com.br", "custom_domain": true },
+    { "pattern": "kapota.com.br/*", "zone_name": "kapota.com.br" }
+  ],
   "workers_dev": false,
   "preview_urls": false
 }

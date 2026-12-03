@@ -1,4 +1,4 @@
-// Redireciona www.kapota.com.br pro domínio principal. Push na main que mexe aqui publica sozinho
+// Redireciona www.kapota.com.br pro site (www.klysman.com.br desde 03/12/2026). Push na main que mexe aqui publica sozinho
 // (workflow publicar-www.yml, desde 18/11/2026). À mão:
 //   cd tools/www && npx wrangler@4 deploy
 {

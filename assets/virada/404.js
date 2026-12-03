@@ -10,7 +10,7 @@
   const decodifica = (s) => { try { return decodeURIComponent(s); } catch (e) { return s; } };
   const pedido = noAr ? location.pathname : (new URLSearchParams(location.search).get("caminho") || "/blog/spotify-paga-compositor-direto/");
   const elCaminho = $("[data-kp-caminho]");
-  if (elCaminho) elCaminho.textContent = "kapota.com.br" + decodifica(pedido).slice(0, 140);
+  if (elCaminho) elCaminho.textContent = "klysman.com.br" + decodifica(pedido).slice(0, 140);
 
   // palavras do endereço que valem pra procurar ("blog", "html" e preposições não contam)
   const VAZIAS = new Set("blog html index www com que uma uns umas dos das nos nas pra pro para por sem com mais como".split(" "));
