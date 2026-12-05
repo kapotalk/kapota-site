@@ -1,7 +1,9 @@
-# Publica o site www.klysman.com.br (Worker kapota-site, que também faz o 301 do kapota.com.br) a cada push na main. Também roda quando a Action
-# "Atualizar site" termina, porque o commit que ela faz (sitemap, listagens) não dispara workflow
-# sozinho. Sempre publica a main mais nova. Sem o CLOUDFLARE_API_TOKEN, ou rodando à mão com
-# "ensaio", só valida a configuração, sem enviar nada.
+# Publica o site www.klysman.com.br (Worker kapota-site, que também faz o 301 do kapota.com.br) a cada push na main.
+# Antes de publicar, gera aqui mesmo o posts.js, o sitemap, a listagem do blog e a home (scripts/generate-site.mjs).
+# Até 04/12/2026 isso vinha só do commit da Action "Atualizar site", que não dispara workflow (o workflow_run abaixo
+# nunca rodou): todo artigo novo entrava no ar sem estar no posts.js, fora da listagem e com o Compartilhar
+# apontando pra outro artigo até o push seguinte. Sempre publica a main mais nova. Sem o CLOUDFLARE_API_TOKEN, ou
+# rodando à mão com "ensaio", só valida a configuração, sem enviar nada.
 name: Publicar o site
 on:
   push:
@@ -33,6 +35,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Gerar posts.js, sitemap, listagem do blog e home a partir de blog/
+        run: node scripts/generate-site.mjs
       - name: Decidir se publica ou só ensaia
         id: modo
         run: |
