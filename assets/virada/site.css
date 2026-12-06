@@ -187,8 +187,6 @@
 .kp-area__lista li { display: flex; flex-direction: column; gap: 4px; padding-top: 14px; border-top: 1px solid var(--kp-linha); }
 .kp-area__lista strong { font-weight: 600; font-size: 1.05rem; color: var(--kp-fg); }
 .kp-area__lista span { font-size: 0.92rem; line-height: 1.4; color: var(--kp-fg-2); }
-.kp-area__lista .kp-area__proprio strong { color: var(--kp-brasa); }
-.kp-area__lista .kp-area__proprio { border-top-color: rgba(255, 90, 31, 0.45); }
 @media (max-width: 960px) {
   .kp-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kp-area, .kp-area--educacao, .kp-area--contabil { grid-column: span 1; }
