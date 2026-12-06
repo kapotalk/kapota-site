@@ -131,7 +131,7 @@
 }
 .kp-capitulo:hover { transform: translateY(-10px) rotate(-1deg); }
 .kp-capitulo__n {
-  font-family: var(--kp-fonte-display);
+  font-family: var(--kp-fonte-contorno);
   font-weight: 800;
   font-size: clamp(6rem, 11vw, 10rem);
   line-height: 0.8;

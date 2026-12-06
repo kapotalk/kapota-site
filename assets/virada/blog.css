@@ -238,7 +238,7 @@
 .kp-erro__acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 .kp-erro__numero {
   display: flex; justify-content: flex-end; user-select: none;
-  font-family: var(--kp-fonte-display); font-weight: 800; line-height: 0.8; letter-spacing: -0.06em;
+  font-family: var(--kp-fonte-contorno); font-weight: 800; line-height: 0.8; letter-spacing: -0.06em;
   font-size: clamp(7rem, 21vw, 19rem); color: transparent; -webkit-text-stroke: 1.5px var(--kp-linha-forte);
 }
 .kp-erro__numero span { display: inline-block; }

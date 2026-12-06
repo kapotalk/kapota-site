@@ -404,6 +404,7 @@ html.kp-tem-cursor, html.kp-tem-cursor a, html.kp-tem-cursor button { cursor: no
   letter-spacing: -0.04em;
   line-height: 1.1;
 }
+.kp-faixa__item.kp-contorno { font-family: var(--kp-fonte-contorno); }
 .kp-faixa__item .kp-estrela { width: 0.42em; height: 0.42em; color: var(--kp-brasa); flex: none; }
 .kp-faixa--fina .kp-faixa__item { font-family: var(--kp-fonte-mono); font-weight: 450; font-size: var(--kp-t-micro); letter-spacing: 0.14em; text-transform: uppercase; gap: 28px; padding-right: 28px; }
 .kp-faixa--fina .kp-faixa__item .kp-estrela { width: 8px; height: 8px; }

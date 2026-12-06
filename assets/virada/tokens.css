@@ -11,6 +11,15 @@
   font-stretch: 75% 100%;
   font-display: swap;
 }
+/* Bricolage fixa no 800, sem as sobreposições internas da variável.
+   Só pro texto em contorno: na variável o -webkit-text-stroke desenha
+   as junções das hastes por dentro das letras. */
+@font-face {
+  font-family: "Bricolage Contorno";
+  src: url("fonts/bricolage-800-contorno.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
 @font-face {
   font-family: "Syne";
   src: url("fonts/syne-var.woff2") format("woff2");
@@ -73,6 +82,7 @@
 
   /* ---- Tipo ------------------------------------------------------------ */
   --kp-fonte-display: "Bricolage Grotesque", "Space Grotesk", system-ui, sans-serif;
+  --kp-fonte-contorno: "Bricolage Contorno", var(--kp-fonte-display);
   --kp-fonte-corpo: "JUST Sans", "Helvetica Neue", Arial, sans-serif;
   --kp-fonte-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
@@ -174,10 +184,12 @@
 /* Troca de fonte display (vitrine). Bricolage é a proposta, as outras são comparação */
 html[data-kp-display="syne"] {
   --kp-fonte-display: "Syne", system-ui, sans-serif;
+  --kp-fonte-contorno: var(--kp-fonte-display);
   --kp-display-tracking: -0.04em;
   --kp-display-peso: 800;
 }
 html[data-kp-display="space"] {
   --kp-fonte-display: "Space Grotesk", system-ui, sans-serif;
+  --kp-fonte-contorno: var(--kp-fonte-display);
   --kp-display-tracking: -0.045em;
 }
