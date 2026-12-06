@@ -189,10 +189,6 @@
 .kp-area__lista span { font-size: 0.92rem; line-height: 1.4; color: var(--kp-fg-2); }
 .kp-area__lista .kp-area__proprio strong { color: var(--kp-brasa); }
 .kp-area__lista .kp-area__proprio { border-top-color: rgba(255, 90, 31, 0.45); }
-.kp-areas__chave { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 20px; }
-.kp-areas__chave span { display: inline-flex; align-items: center; gap: 8px; }
-.kp-areas__chave i { width: 10px; height: 10px; border-radius: 50%; background: var(--kp-fg); }
-.kp-areas__chave i.kp-areas__chave--brasa { background: var(--kp-brasa); }
 @media (max-width: 960px) {
   .kp-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kp-area, .kp-area--educacao, .kp-area--contabil { grid-column: span 1; }
