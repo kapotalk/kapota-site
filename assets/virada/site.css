@@ -169,39 +169,41 @@
 /* ---------- Ecossistema: frases, botão pro site do grupo e o mapa ---------- */
 .kp-eco { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px 48px; }
 
-/* Mapa: anel de dentro com o Grupo ALKA, anel de fora com os projetos próprios.
-   SVG estático gerado por tools/gera-mapa-ecossistema.mjs; no celular vira duas listas. */
-.kp-mapa { margin-top: clamp(40px, 6vw, 80px); }
-.kp-mapa__svg { display: block; width: 100%; height: auto; max-width: 1200px; margin-inline: auto; overflow: visible; }
-.kp-mapa__anel { fill: none; stroke: var(--kp-linha); stroke-width: 1.5; }
-.kp-mapa__anel--fora { stroke: rgba(255, 90, 31, 0.35); stroke-dasharray: 2 8; stroke-linecap: round; }
-.kp-mapa__corte { fill: var(--kp-bg); }
-.kp-mapa__no circle { fill: var(--kp-bg-2); stroke: var(--kp-linha-forte); stroke-width: 1.5; transition: stroke 300ms, fill 300ms; }
-.kp-mapa__no:hover circle { stroke: var(--kp-fg); }
-.kp-mapa__no--reservada circle { fill: none; stroke-dasharray: 4 5; }
-.kp-mapa__no--proprio circle { stroke: var(--kp-brasa); stroke-width: 2; }
-.kp-mapa__no--proprio:hover circle { fill: var(--kp-brasa); }
-.kp-mapa__sigla { font-family: var(--kp-fonte-mono); font-size: 15px; font-weight: 500; letter-spacing: 0.04em; fill: var(--kp-fg); pointer-events: none; }
-.kp-mapa__no--proprio .kp-mapa__sigla { fill: var(--kp-brasa); }
-.kp-mapa__no--proprio:hover .kp-mapa__sigla { fill: var(--kp-preto); }
-.kp-mapa__nome { font-family: var(--kp-fonte-corpo); font-size: 19px; fill: var(--kp-fg-2); }
-.kp-mapa__no--proprio .kp-mapa__nome { fill: var(--kp-fg); font-size: 22px; font-weight: 600; }
-.kp-mapa__centro { font-family: var(--kp-fonte-display); font-weight: 800; font-size: 72px; letter-spacing: -0.04em; fill: var(--kp-fg); }
-.kp-mapa__legenda { font-family: var(--kp-fonte-mono); font-size: 15px; letter-spacing: 0.3em; fill: var(--kp-fg-2); }
-.kp-mapa__legenda--brasa { fill: var(--kp-brasa); }
-.kp-mapa__lista { display: none; }
-.kp-mapa__grupo + .kp-mapa__grupo { margin-top: 28px; }
-.kp-mapa__grupo ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding: 0; list-style: none; }
-.kp-mapa__chave { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; margin-top: 24px; }
-.kp-mapa__chave span { display: inline-flex; align-items: center; gap: 8px; }
-.kp-mapa__chave i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--kp-linha-forte); background: var(--kp-bg-2); }
-.kp-mapa__chave i.kp-mapa__chave--brasa { border-color: var(--kp-brasa); }
-.kp-mapa__chave i.kp-mapa__chave--tracejado { border-style: dashed; background: none; }
-@media (max-width: 760px) {
-  .kp-mapa__svg { display: none; }
-  .kp-mapa__lista { display: block; }
-  .kp-mapa__chave { display: none; }
+/* Negócios por área (06/12/2026, no lugar do mapa em anel, que lembrava o alka.work).
+   Gerado por tools/gera-areas-ecossistema.mjs. Música ocupa o bloco grande; no celular, uma coluna. */
+.kp-areas { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: clamp(40px, 6vw, 80px); }
+.kp-area { grid-column: span 2; display: flex; flex-direction: column; gap: 28px; padding: clamp(24px, 2.4vw, 36px); border-radius: var(--kp-r-3); background: var(--kp-bg-2); box-shadow: inset 0 0 0 1px var(--kp-linha); transition: box-shadow 300ms; }
+.kp-area:hover { box-shadow: inset 0 0 0 1px var(--kp-linha-forte); }
+.kp-area--musica { grid-column: span 4; grid-row: span 2; }
+.kp-area--educacao, .kp-area--contabil { grid-column: span 3; }
+.kp-area__topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.kp-area__nome { font-family: var(--kp-fonte-display); font-weight: 700; font-size: clamp(1.6rem, 2.4vw, 2.4rem); letter-spacing: -0.03em; line-height: 1; }
+.kp-area--musica .kp-area__nome { font-size: clamp(2.2rem, 4vw, 4rem); }
+.kp-area__n { font-family: var(--kp-fonte-contorno); font-weight: 800; font-size: clamp(3rem, 5vw, 5rem); line-height: 0.8; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1.5px var(--kp-linha-forte); transition: color 500ms var(--kp-curva-virada), -webkit-text-stroke-color 300ms; }
+.kp-area:hover .kp-area__n { color: var(--kp-brasa); -webkit-text-stroke-color: var(--kp-brasa); }
+.kp-area__frase { max-width: 24ch; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.25; letter-spacing: -0.01em; color: var(--kp-fg-2); }
+.kp-area__lista { display: grid; gap: 18px 32px; margin: auto 0 0; padding: 0; list-style: none; }
+.kp-area--musica .kp-area__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kp-area__lista li { display: flex; flex-direction: column; gap: 4px; padding-top: 14px; border-top: 1px solid var(--kp-linha); }
+.kp-area__lista strong { font-weight: 600; font-size: 1.05rem; color: var(--kp-fg); }
+.kp-area__lista span { font-size: 0.92rem; line-height: 1.4; color: var(--kp-fg-2); }
+.kp-area__lista .kp-area__proprio strong { color: var(--kp-brasa); }
+.kp-area__lista .kp-area__proprio { border-top-color: rgba(255, 90, 31, 0.45); }
+.kp-areas__chave { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 20px; }
+.kp-areas__chave span { display: inline-flex; align-items: center; gap: 8px; }
+.kp-areas__chave i { width: 10px; height: 10px; border-radius: 50%; background: var(--kp-fg); }
+.kp-areas__chave i.kp-areas__chave--brasa { background: var(--kp-brasa); }
+@media (max-width: 960px) {
+  .kp-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kp-area, .kp-area--educacao, .kp-area--contabil { grid-column: span 1; }
+  .kp-area--musica { grid-column: span 2; grid-row: auto; }
 }
+@media (max-width: 600px) {
+  .kp-areas { grid-template-columns: minmax(0, 1fr); }
+  .kp-area, .kp-area--musica, .kp-area--educacao, .kp-area--contabil { grid-column: auto; }
+  .kp-area--musica .kp-area__lista { grid-template-columns: minmax(0, 1fr); }
+}
+
 
 /* ---------- Cursos (brasa) ---------- */
 .kp-cursos { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: end; }
