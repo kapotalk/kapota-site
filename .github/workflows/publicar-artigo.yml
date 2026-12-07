@@ -1,0 +1,83 @@
+# Publica um rascunho (rascunhos/<slug>/) na hora que o Klysman marcou no Calendário do painel (07/12/2026).
+# Quem dispara é a rotina do painel (painel.kapota.com.br), pela API do GitHub, com o token SITE_GITHUB_TOKEN dela.
+# Move o rascunho pra blog/<slug>/ com a data do dia, gera posts.js, sitemap e listagens, commita na main, registra na
+# newsletter e chama o "Publicar o site": push feito pelo GITHUB_TOKEN não dispara workflow, por isso a chamada direta.
+# Com "ensaio", faz tudo aqui dentro e não commita nem publica. Spec: docs/2026-12-07-artigo-no-site.md do painel.
+name: Publicar artigo
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Pasta do artigo em rascunhos/"
+        required: true
+        type: string
+      data:
+        description: "Dia da publicação (AAAA-MM-DD)"
+        required: true
+        type: string
+      ensaio:
+        description: "Só ensaio (não commita nem publica)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: publicar-artigo
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      SLUG: ${{ inputs.slug }}
+      DATA: ${{ inputs.data }}
+      ENSAIO: ${{ inputs.ensaio }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Teste do script
+        run: node scripts/teste-publicar-artigo.mjs
+      - name: Rascunho vira artigo com a data do dia
+        run: node scripts/publicar-artigo.mjs "$SLUG" "$DATA"
+      - name: Gerar posts.js, sitemap, listagem do blog e home
+        run: node scripts/generate-site.mjs
+      - name: Ensaio (mostra o que mudaria)
+        if: env.ENSAIO == 'true'
+        run: git status --short
+      - name: Commitar e mandar pra main
+        if: env.ENSAIO != 'true'
+        run: |
+          # checkout limpo: o que mudou é só o que os dois scripts acima mexeram
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nada mudou (artigo já publicado)."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publica o artigo $SLUG"
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase origin main
+          done
+          exit 1
+      - name: Registrar na newsletter
+        if: env.ENSAIO != 'true'
+        env:
+          NEWSLETTER_WORKER_URL: ${{ secrets.NEWSLETTER_WORKER_URL }}
+          NEWSLETTER_ADMIN_SECRET: ${{ secrets.NEWSLETTER_ADMIN_SECRET }}
+        run: |
+          if [ -z "$NEWSLETTER_WORKER_URL" ] || [ -z "$NEWSLETTER_ADMIN_SECRET" ]; then
+            echo "::warning::Sem os segredos da newsletter: o artigo não foi registrado lá."
+          else
+            node scripts/register-posts.mjs
+          fi
+      - name: Publicar o site
+        if: env.ENSAIO != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml --ref main
