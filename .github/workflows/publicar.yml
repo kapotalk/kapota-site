@@ -35,6 +35,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Testes do site (contador e Worker)
+        run: |
+          node scripts/teste-leitura.mjs
+          node scripts/teste-worker-site.mjs
       - name: Gerar posts.js, sitemap, listagem do blog e home a partir de blog/
         run: node scripts/generate-site.mjs
       - name: Decidir se publica ou só ensaia
