@@ -5,6 +5,7 @@
 // www.klysman.com.br, mantendo caminho e parâmetros. www.kapota.com.br é outro Worker (tools/www).
 // klysman.com.br e www.klysman.com.br são custom domains (a Cloudflare cria o DNS); kapota.com.br
 // continua como rota, com os registros A em nuvem laranja.
+// POST /api/leitura vai pro kapota-newsletter (entrypoint Leituras): publicar o newsletter antes.
 {
   "name": "kapota-site",
   "main": "tools/site/index.js",
@@ -22,5 +23,7 @@
     { "pattern": "kapota.com.br/*", "zone_name": "kapota.com.br" }
   ],
   "workers_dev": false,
-  "preview_urls": false
+  "preview_urls": false,
+  // contador dos artigos (09/12/2026): POST /api/leitura repassa pro Worker da newsletter
+  "services": [{ "binding": "LEITURAS", "service": "kapota-newsletter", "entrypoint": "Leituras" }]
 }
